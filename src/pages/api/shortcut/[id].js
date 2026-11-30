@@ -1,3 +1,4 @@
+import { withAuth } from "utils/auth";
 import checkAndCopyConfig, { getSettings } from "utils/config/config";
 import { servicesFromConfig, servicesFromDocker, servicesFromKubernetes, cleanServiceGroups } from "utils/config/service-helpers";
 import createLogger from "utils/logger";
@@ -66,7 +67,7 @@ function findServiceByName(allServices, serviceName) {
   return null;
 }
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   const { id } = req.query;
 
   // Validate request method
@@ -169,3 +170,5 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: "Internal server error" });
   }
 }
+
+export default withAuth(handler);
