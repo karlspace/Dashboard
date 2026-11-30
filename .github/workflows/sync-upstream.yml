@@ -40,4 +40,9 @@ jobs:
       # Mirror-only: workspace integration is manual (feature preservation).
       integrate-into: ""
       dry-run: ${{ github.event.inputs.dry-run == 'true' }}
-    secrets: inherit
+    # Explicit, not `secrets: inherit`: inherit passes nothing to a reusable
+    # workflow of another owner (bauer-group), so the sync fell back to
+    # GITHUB_TOKEN, which may never write .github/workflows/ files. The PAT
+    # needs Contents + Workflows write (classic: repo + workflow).
+    secrets:
+      PAT_READWRITE_ORGANISATION: ${{ secrets.PAT_READWRITE_ORGANISATION }}
