@@ -3,9 +3,10 @@ import { Head, Html, Main, NextScript } from "next/document";
 // Generate version timestamp at build time to ensure manifest updates on deploy
 const MANIFEST_VERSION = Date.now();
 
-export default function Document() {
+export default function Document({ __NEXT_DATA__ }) {
+  const lang = __NEXT_DATA__?.props?.pageProps?._nextI18Next?.initialLocale ?? "en";
   return (
-    <Html>
+    <Html lang={lang}>
       <Head>
         <meta name="mobile-web-app-capable" content="yes" />
         <link rel="manifest" href={`/site.webmanifest?v=${MANIFEST_VERSION}`} crossOrigin="use-credentials" />
